@@ -47,7 +47,7 @@ jobs:
       # context is absent, so the condition is true and coverage uploads.
       - name: Upload coverage
         # codecov/codecov-action v7.1.0
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32
         if: ${{ !cancelled() && github.event.pull_request.head.repo.fork != true }}
         with:
           use_oidc: true
@@ -58,7 +58,7 @@ jobs:
       # is archived and Codecov routes test results through this one now.
       - name: Upload unit test results
         # codecov/codecov-action v7.1.0
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32
         if: ${{ !cancelled() && github.event.pull_request.head.repo.fork != true }}
         with:
           use_oidc: true
@@ -134,7 +134,7 @@ jobs:
       # test results are worth having, and flake detection needs the failures.
       - name: Upload browser test results
         # codecov/codecov-action v7.1.0
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32
         if: ${{ !cancelled() && github.event.pull_request.head.repo.fork != true }}
         with:
           use_oidc: true
@@ -151,7 +151,7 @@ jobs:
       pull-requests: read
     steps:
       # amannn/action-semantic-pull-request v6.1.1
-      - uses: amannn/action-semantic-pull-request@48f256284bd46cdaab1048c3721360e808335d50
+      - uses: amannn/action-semantic-pull-request@b0fd9c20aede61f407aa35cbbc880859a51ceac5
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
